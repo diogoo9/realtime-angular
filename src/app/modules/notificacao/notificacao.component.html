@@ -1,0 +1,28 @@
+<div class="container">
+  <form class="example-form">
+    <mat-form-field class="example-full-width" appearance="outline">
+      <input
+        matInput
+        placeholder="message"
+        [(ngModel)]="counteudoMensagem"
+        name="mensagem"
+      />
+    </mat-form-field>
+    <button mat-raised-button color="primary" (click)="send()">Primary</button>
+  </form>
+  <br />
+
+  <div class="notifications" *ngFor="let row of data">
+    <mat-card class="card"
+      ><div>
+        {{ row?.counteudoMensagem }}
+      </div>
+      <div
+        [class]="row.status == 'PROCESSADO_SUCESSO' ? 'accepted' : 'noAccepted'"
+      >
+        {{ row?.status }}
+      </div>
+    </mat-card>
+    <br />
+  </div>
+</div>
